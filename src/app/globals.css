@@ -3,6 +3,23 @@
 :root {
     --background: #ffffff;
     --foreground: #171717;
+    --sv-bg: #f5f7fa;
+    --sv-surface: #ffffff;
+    --sv-ink: #151a24;
+    --sv-muted: #5b6474;
+    --sv-line: #e1e5ec;
+    --sv-brand: #1f4fe0;
+    --sv-soft: #e8eeff;
+}
+
+:root[data-theme='dark'] {
+    --sv-bg: #0f131b;
+    --sv-surface: #171c27;
+    --sv-ink: #edf0f6;
+    --sv-muted: #9aa4b5;
+    --sv-line: #262d3b;
+    --sv-brand: #7c9bff;
+    --sv-soft: #1d2848;
 }
 
 @theme inline {
