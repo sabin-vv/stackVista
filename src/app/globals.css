@@ -76,3 +76,19 @@ body {
     color: #1d4ed8;
     text-decoration-thickness: 2px;
 }
+
+.sv-logo-light {
+    display: block;
+}
+
+.sv-logo-dark {
+    display: none;
+}
+
+:root[data-theme='dark'] .sv-logo-light {
+    display: none;
+}
+
+:root[data-theme='dark'] .sv-logo-dark {
+    display: block;
+}

@@ -1,18 +1,25 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
-type StackVistaLogoProps = {
-    className?: string
-}
-
-export default function StackVistaLogo({ className = '' }: StackVistaLogoProps) {
+export default function StackVistaLogo() {
     return (
-        <Link
-            href="/"
-            aria-label="StackVista homepage"
-            className={`inline-flex items-center gap-2.5 text-[22px] font-extrabold tracking-tight text-(--sv-ink) no-underline ${className}`}
-        >
-            <span aria-hidden="true" className="h-4 w-4 rounded-md bg-[#1f4fe0]" />
-            StackVista
+        <Link href="/" aria-label="StackVista homepage">
+            <Image
+                src="/StackVista-logo-light.png"
+                alt="StackVista"
+                width={520}
+                height={174}
+                preload
+                className="sv-logo-light h-12 w-auto object-contain"
+            />
+
+            <Image
+                src="/StackVista-logo-dark.png"
+                alt="StackVista"
+                width={520}
+                height={174}
+                className="sv-logo-dark h-12 w-auto object-contain"
+            />
         </Link>
     )
 }
