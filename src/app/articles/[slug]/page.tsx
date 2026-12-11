@@ -5,6 +5,8 @@ import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
 import { createClient } from '@/lib/supabase/server'
 
+import { sanitizeArticleHtml } from '@/lib/utils/sanitizeHtml'
+
 type ArticlePageProps = {
     params: Promise<{ slug: string }>
 }
@@ -39,6 +41,8 @@ async function ArticleContent({ params }: ArticlePageProps) {
           }).format(new Date(article.published_at))
         : 'Recently published'
 
+    const safeContent = sanitizeArticleHtml(article.content ?? '')
+
     return (
         <article className="mx-auto w-full max-w-205 px-5 py-12">
             <p className="mb-3 text-sm text-(--sv-brand)">{article.category}</p>
@@ -49,7 +53,7 @@ async function ArticleContent({ params }: ArticlePageProps) {
 
             <div className="mb-8 text-sm text-(--sv-muted)">{publishedDate}</div>
 
-            <div className="article-content">{/* We will render the article content safely in the next step. */}</div>
+            <div className="article-content" dangerouslySetInnerHTML={{ __html: safeContent }} />
         </article>
     )
 }
