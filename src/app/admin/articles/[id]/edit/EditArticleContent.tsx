@@ -40,7 +40,7 @@ export default function EditArticleContent() {
     const [slug, setSlug] = useState('')
     const [slugEdited, setSlugEdited] = useState(false)
     const [excerpt, setExcerpt] = useState('')
-    const [category, setCategory] = useState('Dev tools')
+    const [category, setCategory] = useState<string>(ARTICLE_CATEGORIES[0])
     const [toolName, setToolName] = useState('')
     const [version, setVersion] = useState('')
     const [status, setStatus] = useState<'draft' | 'published'>('draft')
@@ -276,10 +276,10 @@ export default function EditArticleContent() {
                     <Link href="/admin/articles" className="text-sm text-blue-600 font-medium">
                         ← Back to articles
                     </Link>
-
                     <h1 className="text-2xl font-bold text-slate-900 mt-2">Edit article</h1>
-
-                    <p className="text-sm text-slate-500">Update your StackVista article.</p>
+                    <p className="text-sm text-slate-500">
+                        Edit software updates, technology news, guides, and industry stories.
+                    </p>
                 </div>
             </header>
 
@@ -321,7 +321,7 @@ export default function EditArticleContent() {
                         />
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                         <div>
                             <Select
                                 id="article-category"
@@ -336,7 +336,9 @@ export default function EditArticleContent() {
                         </div>
 
                         <div>
-                            <label className="block text-sm font-semibold mb-2">Tool / Software</label>
+                            <label className="block text-sm font-semibold mb-2">
+                                Version <span className="font-normal text-slate-400">(Optional)</span>
+                            </label>
                             <input
                                 value={toolName}
                                 onChange={(e) => setToolName(e.target.value)}

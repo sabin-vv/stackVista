@@ -25,7 +25,7 @@ export default function NewArticleForm() {
     const [slug, setSlug] = useState('')
     const [slugEdited, setSlugEdited] = useState(false)
     const [excerpt, setExcerpt] = useState('')
-    const [category, setCategory] = useState('Dev tools')
+    const [category, setCategory] = useState<string>(ARTICLE_CATEGORIES[0])
     const [toolName, setToolName] = useState('')
     const [version, setVersion] = useState('')
     const [saving, setSaving] = useState(false)
@@ -186,7 +186,9 @@ export default function NewArticleForm() {
 
                     <h1 className="text-2xl font-bold text-slate-900 mt-2">Create new article</h1>
 
-                    <p className="text-sm text-slate-500">Write and publish a StackVista update.</p>
+                    <p className="text-sm text-slate-500">
+                        Write and publish software updates, technology news, guides, and industry stories.
+                    </p>
                 </div>
             </header>
 
@@ -243,7 +245,7 @@ export default function NewArticleForm() {
 
                     {/* Category and software details */}
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                         <div>
                             <Select
                                 id="article-category"
@@ -258,7 +260,9 @@ export default function NewArticleForm() {
                         </div>
 
                         <div>
-                            <label className="block text-sm font-semibold mb-2 text-slate-900">Tool / Software</label>
+                            <label className="block text-sm font-semibold mb-2 text-slate-900">
+                                Tool / Software <span className="font-normal text-slate-400">(Optional)</span>
+                            </label>
 
                             <input
                                 value={toolName}
