@@ -3,11 +3,8 @@
 import Link from 'next/link'
 import { useEffect, useSyncExternalStore } from 'react'
 
-import Container from '@/components/ui/Container'
-import Button from '@/components/ui/Button'
 import StackVistaLogo from '@/components/ui/StackVistaLogo'
-
-const categories = ['All', 'Dev tools', 'Cloud & DevOps', 'Security', 'AI tools', 'Databases']
+import { ARTICLE_CATEGORIES } from '@/config/categories'
 
 type Theme = 'light' | 'dark'
 
@@ -51,18 +48,26 @@ export default function SiteHeader() {
 
     return (
         <header className="sticky top-0 z-50 border-b border-(--sv-line) bg-(--sv-bg)/90 backdrop-blur-xl">
-            <Container>
-                <div className="flex min-h-16 flex-wrap items-center justify-between gap-4 py-3">
+            <div className="w-full px-5 py-3 sm:px-8 lg:px-12 2xl:px-16">
+                <div className="flex min-h-16 flex-wrap items-center justify-between gap-4">
                     <StackVistaLogo />
 
                     <nav
+                        id="category-navigation"
                         aria-label="Article categories"
                         className="order-3 flex w-full items-center gap-1 overflow-x-auto rounded-full border border-(--sv-line) bg-(--sv-surface) p-1 md:order-2 md:w-auto"
                     >
-                        {categories.map((category) => (
+                        <Link
+                            href="/"
+                            className="whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium text-(--sv-muted) transition-colors hover:bg-(--sv-soft) hover:text-(--sv-ink)"
+                        >
+                            All
+                        </Link>
+
+                        {ARTICLE_CATEGORIES.map((category) => (
                             <Link
                                 key={category}
-                                href={category === 'All' ? '/' : `/?category=${encodeURIComponent(category)}`}
+                                href={`/?category=${encodeURIComponent(category)}`}
                                 className="whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium text-(--sv-muted) transition-colors hover:bg-(--sv-soft) hover:text-(--sv-ink)"
                             >
                                 {category}
@@ -79,19 +84,9 @@ export default function SiteHeader() {
                         >
                             {theme === 'light' ? '☾' : '☀'}
                         </button>
-
-                        <Button
-                            variant="primary"
-                            size="sm"
-                            onClick={() => {
-                                document.getElementById('newsletter')?.scrollIntoView({ behavior: 'smooth' })
-                            }}
-                        >
-                            Weekly digest
-                        </Button>
                     </div>
                 </div>
-            </Container>
+            </div>
         </header>
     )
 }
