@@ -6,6 +6,7 @@ import SiteFooter from '@/components/SiteFooter'
 import { createClient } from '@/lib/supabase/server'
 
 import { sanitizeArticleHtml } from '@/lib/utils/sanitizeHtml'
+import ReadingProgress from '@/components/article/ReadingProgress'
 
 type ArticlePageProps = {
     params: Promise<{ slug: string }>
@@ -61,6 +62,7 @@ async function ArticleContent({ params }: ArticlePageProps) {
 export default function ArticlePage({ params }: ArticlePageProps) {
     return (
         <main className="min-h-screen bg-(--sv-bg)">
+            <ReadingProgress />
             <SiteHeader />
 
             <Suspense fallback={<div className="mx-auto max-w-205 px-5 py-20">Loading article...</div>}>
