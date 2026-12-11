@@ -7,6 +7,8 @@ import Badge from '@/components/ui/Badge'
 import SectionHeading from '@/components/ui/SectionHeading'
 import SearchInput from '../ui/SearchInput'
 import { formatDate } from '@/lib/utils/formatDate'
+import { ARTICLE_CATEGORIES } from '@/config/categories'
+import Select from '../ui/Select'
 
 type Article = {
     id: string
@@ -23,22 +25,17 @@ type LatestUpdatesProps = {
     articles: Article[]
 }
 
+const categoryOptions = [
+    { label: 'All categories', value: 'All' },
+    ...ARTICLE_CATEGORIES.map((category) => ({
+        label: category,
+        value: category,
+    })),
+]
+
 export default function LatestUpdates({ articles }: LatestUpdatesProps) {
     const [search, setSearch] = useState('')
     const [selectedCategory, setSelectedCategory] = useState('All')
-
-    const categories = useMemo(() => {
-        return [
-            'All',
-            ...Array.from(
-                new Set(
-                    articles
-                        .map((article) => article.category)
-                        .filter((category): category is string => Boolean(category)),
-                ),
-            ),
-        ]
-    }, [articles])
 
     const filteredArticles = useMemo(() => {
         const query = search.trim().toLowerCase()
@@ -71,32 +68,19 @@ export default function LatestUpdates({ articles }: LatestUpdatesProps) {
                     description="Stay informed with the latest software releases, technology news, and product updates."
                 />
 
-                {/* Search */}
-
                 {/* Search and category filters */}
                 <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                     <SearchInput value={search} onChange={setSearch} placeholder="Search a tool or version" />
 
                     <div className="flex flex-wrap items-center gap-2">
-                        {categories.map((category) => {
-                            const isActive = selectedCategory === category
-
-                            return (
-                                <button
-                                    key={category}
-                                    type="button"
-                                    onClick={() => setSelectedCategory(category)}
-                                    aria-pressed={isActive}
-                                    className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
-                                        isActive
-                                            ? 'border-(--sv-brand) bg-(--sv-brand) text-white'
-                                            : 'border-(--sv-line) bg-(--sv-surface) text-(--sv-muted) hover:border-(--sv-brand) hover:text-(--sv-ink)'
-                                    }`}
-                                >
-                                    {category}
-                                </button>
-                            )
-                        })}
+                        <Select
+                            id="article-category"
+                            label="Category"
+                            value={selectedCategory}
+                            onChange={setSelectedCategory}
+                            options={categoryOptions}
+                            placeholder="Choose a category"
+                        />
                     </div>
                 </div>
 

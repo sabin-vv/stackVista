@@ -7,6 +7,8 @@ import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import LinkExtension from '@tiptap/extension-link'
 import { createClient } from '@/lib/supabase/client'
+import { ARTICLE_CATEGORIES } from '@/config/categories'
+import Select from '@/components/ui/Select'
 
 type Article = {
     id: string
@@ -19,8 +21,6 @@ type Article = {
     version: string | null
     status: 'draft' | 'published'
 }
-
-const categories = ['Dev tools', 'Cloud & DevOps', 'Security', 'AI tools', 'Databases']
 
 function makeSlug(value: string) {
     return value
@@ -323,18 +323,16 @@ export default function EditArticleContent() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
-                            <label className="block text-sm font-semibold mb-2">Category</label>
-                            <select
+                            <Select
+                                id="article-category"
+                                label="Category"
                                 value={category}
-                                onChange={(e) => setCategory(e.target.value)}
-                                className="w-full border border-slate-300 rounded-lg px-3 py-3 text-slate-900 bg-white"
-                            >
-                                {categories.map((item) => (
-                                    <option key={item} value={item}>
-                                        {item}
-                                    </option>
-                                ))}
-                            </select>
+                                onChange={setCategory}
+                                options={ARTICLE_CATEGORIES.map((item) => ({
+                                    label: item,
+                                    value: item,
+                                }))}
+                            />
                         </div>
 
                         <div>
@@ -421,15 +419,16 @@ export default function EditArticleContent() {
                     </div>
 
                     <div>
-                        <label className="block text-sm font-semibold mb-2">Publication status</label>
-                        <select
+                        <Select
+                            id="article-status"
+                            label="Publication status"
                             value={status}
-                            onChange={(e) => setStatus(e.target.value as 'draft' | 'published')}
-                            className="w-full border border-slate-300 rounded-lg px-3 py-3 text-slate-900 bg-white"
-                        >
-                            <option value="draft">Draft</option>
-                            <option value="published">Published</option>
-                        </select>
+                            onChange={(value) => setStatus(value as 'draft' | 'published')}
+                            options={[
+                                { label: 'Draft', value: 'draft' },
+                                { label: 'Published', value: 'published' },
+                            ]}
+                        />
                     </div>
 
                     {error && (

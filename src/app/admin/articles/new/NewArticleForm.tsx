@@ -7,8 +7,8 @@ import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import LinkExtension from '@tiptap/extension-link'
 import { createClient } from '@/lib/supabase/client'
-
-const categories = ['Dev tools', 'Cloud & DevOps', 'Security', 'AI tools', 'Databases']
+import { ARTICLE_CATEGORIES } from '@/config/categories'
+import Select from '@/components/ui/Select'
 
 function makeSlug(value: string) {
     return value
@@ -245,19 +245,16 @@ export default function NewArticleForm() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
-                            <label className="block text-sm font-semibold mb-2 text-slate-900">Category</label>
-
-                            <select
+                            <Select
+                                id="article-category"
+                                label="Category"
                                 value={category}
-                                onChange={(e) => setCategory(e.target.value)}
-                                className="w-full border border-slate-300 rounded-lg px-3 py-3 text-slate-900 bg-white"
-                            >
-                                {categories.map((item) => (
-                                    <option key={item} value={item}>
-                                        {item}
-                                    </option>
-                                ))}
-                            </select>
+                                onChange={setCategory}
+                                options={ARTICLE_CATEGORIES.map((category) => ({
+                                    label: category,
+                                    value: category,
+                                }))}
+                            />
                         </div>
 
                         <div>
