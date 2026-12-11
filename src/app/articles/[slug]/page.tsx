@@ -1,0 +1,69 @@
+import { Suspense } from 'react'
+import { notFound } from 'next/navigation'
+
+import SiteHeader from '@/components/SiteHeader'
+import SiteFooter from '@/components/SiteFooter'
+import { createClient } from '@/lib/supabase/server'
+
+type ArticlePageProps = {
+    params: Promise<{ slug: string }>
+}
+
+async function ArticleContent({ params }: ArticlePageProps) {
+    const { slug } = await params
+
+    const supabase = await createClient()
+
+    const { data: article, error } = await supabase
+        .from('articles')
+        .select('id, title, slug, excerpt, content, category, tool_name, version, published_at')
+        .eq('slug', slug)
+        .eq('status', 'published')
+        .maybeSingle()
+
+    if (error) {
+        console.error('Error fetching article:', error)
+        throw new Error('Unable to load article.')
+    }
+
+    if (!article) {
+        notFound()
+    }
+
+    const publishedDate = article.published_at
+        ? new Intl.DateTimeFormat('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+              timeZone: 'UTC',
+          }).format(new Date(article.published_at))
+        : 'Recently published'
+
+    return (
+        <article className="mx-auto w-full max-w-205 px-5 py-12">
+            <p className="mb-3 text-sm text-(--sv-brand)">{article.category}</p>
+
+            <h1 className="mb-4 text-3xl font-bold text-(--sv-ink) md:text-5xl">{article.title}</h1>
+
+            <p className="mb-6 text-lg text-(--sv-muted)">{article.excerpt}</p>
+
+            <div className="mb-8 text-sm text-(--sv-muted)">{publishedDate}</div>
+
+            <div className="article-content">{/* We will render the article content safely in the next step. */}</div>
+        </article>
+    )
+}
+
+export default function ArticlePage({ params }: ArticlePageProps) {
+    return (
+        <main className="min-h-screen bg-(--sv-bg)">
+            <SiteHeader />
+
+            <Suspense fallback={<div className="mx-auto max-w-205 px-5 py-20">Loading article...</div>}>
+                <ArticleContent params={params} />
+            </Suspense>
+
+            <SiteFooter />
+        </main>
+    )
+}

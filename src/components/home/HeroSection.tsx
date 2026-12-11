@@ -1,4 +1,5 @@
 import Container from '@/components/ui/Container'
+import { formatDate } from '@/lib/utils/formatDate'
 
 type Article = {
     id: string
@@ -16,22 +17,12 @@ type HeroSectionProps = {
     articles: Article[]
 }
 
-function formatDate(date: string | null) {
-    if (!date) return 'Recently published'
-
-    return new Date(date).toLocaleDateString('en-GB', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-    })
-}
-
 export default function HeroSection({ articles }: HeroSectionProps) {
     const featuredArticle = articles[0]
     const latestArticles = articles.slice(1, 4)
 
     return (
-        <section className="py-10 md:py-14">
+        <section className="py-10">
             <Container>
                 <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
                     {/* Featured story */}
