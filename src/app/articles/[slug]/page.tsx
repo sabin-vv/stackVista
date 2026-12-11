@@ -1,10 +1,10 @@
-import { Suspense } from 'react'
+import { cache, Suspense } from 'react'
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
 import { createClient } from '@/lib/supabase/server'
-
 import { sanitizeArticleHtml } from '@/lib/utils/sanitizeHtml'
 import ReadingProgress from '@/components/article/ReadingProgress'
 
@@ -12,9 +12,7 @@ type ArticlePageProps = {
     params: Promise<{ slug: string }>
 }
 
-async function ArticleContent({ params }: ArticlePageProps) {
-    const { slug } = await params
-
+const getPublishedArticle = cache(async (slug: string) => {
     const supabase = await createClient()
 
     const { data: article, error } = await supabase
@@ -28,6 +26,46 @@ async function ArticleContent({ params }: ArticlePageProps) {
         console.error('Error fetching article:', error)
         throw new Error('Unable to load article.')
     }
+
+    return article
+})
+
+export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
+    const { slug } = await params
+    const article = await getPublishedArticle(slug)
+
+    if (!article) {
+        notFound()
+    }
+
+    const description = article.excerpt || article.title
+    const canonicalUrl = `/articles/${article.slug}`
+
+    return {
+        title: `${article.title} | StackVista`,
+        description,
+        alternates: {
+            canonical: canonicalUrl,
+        },
+        openGraph: {
+            title: article.title,
+            description,
+            url: canonicalUrl,
+            siteName: 'StackVista',
+            type: 'article',
+            publishedTime: article.published_at ?? undefined,
+        },
+        twitter: {
+            card: 'summary',
+            title: article.title,
+            description,
+        },
+    }
+}
+
+async function ArticleContent({ params }: ArticlePageProps) {
+    const { slug } = await params
+    const article = await getPublishedArticle(slug)
 
     if (!article) {
         notFound()
