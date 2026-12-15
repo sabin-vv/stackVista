@@ -21,6 +21,10 @@ export default function ArticlesPage() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
     const [retry, setRetry] = useState(0)
+    const [currentPage, setCurrentPage] = useState(1)
+    const [deletingId, setDeletingId] = useState<string | null>(null)
+
+    const pageSize = 10
 
     useEffect(() => {
         let cancelled = false
@@ -86,8 +90,35 @@ export default function ArticlesPage() {
         setRetry((previous) => previous + 1)
     }
 
+    async function handleDelete(article: Article) {
+        const confirmed = window.confirm(`Delete “${article.title}”? This action cannot be undone.`)
+
+        if (!confirmed) return
+
+        setDeletingId(article.id)
+        setError('')
+
+        try {
+            const supabase = createClient()
+            const { error: deleteError } = await supabase.from('articles').delete().eq('id', article.id)
+
+            if (deleteError) throw deleteError
+
+            setArticles((previous) => previous.filter((item) => item.id !== article.id))
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Could not delete the article.')
+        } finally {
+            setDeletingId(null)
+        }
+    }
+
+    const totalPages = Math.ceil(articles.length / pageSize)
+    const page = Math.min(currentPage, Math.max(totalPages, 1))
+    const firstArticleIndex = (page - 1) * pageSize
+    const visibleArticles = articles.slice(firstArticleIndex, firstArticleIndex + pageSize)
+
     return (
-        <main className="min-h-screen bg-slate-100">
+        <main className="admin-page min-h-screen bg-slate-100">
             <header className="bg-white border-b border-slate-200">
                 <div className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
                     <div>
@@ -155,7 +186,7 @@ export default function ArticlesPage() {
                                 </thead>
 
                                 <tbody className="divide-y divide-slate-100">
-                                    {articles.map((article) => (
+                                    {visibleArticles.map((article) => (
                                         <tr key={article.id} className="hover:bg-slate-50">
                                             <td className="px-5 py-4">
                                                 <p className="font-semibold text-slate-900">{article.title}</p>
@@ -181,18 +212,78 @@ export default function ArticlesPage() {
                                             </td>
 
                                             <td className="px-5 py-4">
-                                                <Link
-                                                    href={`/admin/articles/${article.id}/edit`}
-                                                    className="text-sm font-semibold text-blue-600 hover:text-blue-800"
-                                                >
-                                                    Edit
-                                                </Link>
+                                                <div className="flex items-center gap-3">
+                                                    <Link
+                                                        href={`/admin/articles/${article.id}/edit`}
+                                                        className="text-sm font-semibold text-blue-600 hover:text-blue-800"
+                                                    >
+                                                        Edit
+                                                    </Link>
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => void handleDelete(article)}
+                                                        disabled={deletingId === article.id}
+                                                        className="text-sm font-semibold text-red-600 hover:text-red-800 disabled:cursor-not-allowed disabled:opacity-50"
+                                                    >
+                                                        {deletingId === article.id ? 'Deleting...' : 'Delete'}
+                                                    </button>
+                                                </div>
                                             </td>
                                         </tr>
                                     ))}
                                 </tbody>
                             </table>
                         </div>
+
+                        {articles.length > 0 && (
+                            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-5 py-4">
+                                <p className="text-sm text-slate-500">
+                                    Showing {firstArticleIndex + 1}–
+                                    {Math.min(firstArticleIndex + pageSize, articles.length)} of {articles.length}
+                                </p>
+
+                                {totalPages > 1 && (
+                                    <nav aria-label="Article pages" className="flex items-center gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={() => setCurrentPage((previous) => Math.max(previous - 1, 1))}
+                                            disabled={page === 1}
+                                            className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                                        >
+                                            Previous
+                                        </button>
+
+                                        {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => (
+                                            <button
+                                                key={pageNumber}
+                                                type="button"
+                                                onClick={() => setCurrentPage(pageNumber)}
+                                                aria-current={page === pageNumber ? 'page' : undefined}
+                                                className={`h-9 min-w-9 rounded-lg px-2 text-sm font-medium ${
+                                                    page === pageNumber
+                                                        ? 'bg-blue-600 text-white'
+                                                        : 'border border-slate-300 text-slate-700 hover:bg-slate-50'
+                                                }`}
+                                            >
+                                                {pageNumber}
+                                            </button>
+                                        ))}
+
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                setCurrentPage((previous) => Math.min(previous + 1, totalPages))
+                                            }
+                                            disabled={page === totalPages}
+                                            className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                                        >
+                                            Next
+                                        </button>
+                                    </nav>
+                                )}
+                            </div>
+                        )}
                     </div>
                 )}
             </div>

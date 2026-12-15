@@ -253,12 +253,12 @@ export default function EditArticleContent() {
     }
 
     if (loading) {
-        return <main className="min-h-screen bg-slate-100 p-10">Loading article...</main>
+            return <main className="admin-page min-h-screen bg-slate-100 p-10">Loading article...</main>
     }
 
     if (error && !article) {
         return (
-            <main className="min-h-screen bg-slate-100 p-10">
+            <main className="admin-page min-h-screen bg-slate-100 p-10">
                 <p className="text-red-600">{error}</p>
                 <Link href="/admin/articles" className="text-blue-600">
                     Back to articles
@@ -270,7 +270,7 @@ export default function EditArticleContent() {
     if (!article) return null
 
     return (
-        <main className="min-h-screen bg-slate-100">
+        <main className="admin-page min-h-screen bg-slate-100">
             <header className="bg-white border-b border-slate-200">
                 <div className="max-w-5xl mx-auto px-6 py-5">
                     <Link href="/admin/articles" className="text-sm text-blue-600 font-medium">

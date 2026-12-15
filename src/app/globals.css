@@ -81,6 +81,77 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Admin surfaces use the same StackVista theme tokens as the public site. */
+.admin-page {
+    background-color: var(--sv-bg) !important;
+    color: var(--sv-ink);
+}
+
+.admin-page.bg-slate-100 {
+    background-color: var(--sv-bg) !important;
+}
+
+.admin-page .bg-slate-100 {
+    background-color: var(--sv-bg) !important;
+}
+
+.admin-page .bg-white {
+    background-color: var(--sv-surface) !important;
+}
+
+.admin-page .bg-slate-50,
+.admin-page .bg-slate-200 {
+    background-color: var(--sv-soft) !important;
+}
+
+.admin-page .border-slate-200,
+.admin-page .border-slate-300 {
+    border-color: var(--sv-line) !important;
+}
+
+.admin-page .text-slate-900,
+.admin-page .text-slate-800 {
+    color: var(--sv-ink) !important;
+}
+
+.admin-page .text-slate-700,
+.admin-page .text-slate-600,
+.admin-page .text-slate-500,
+.admin-page .text-slate-400 {
+    color: var(--sv-muted) !important;
+}
+
+.admin-page .text-blue-600,
+.admin-page .text-blue-800 {
+    color: var(--sv-brand) !important;
+}
+
+.admin-page .bg-blue-600 {
+    background-color: var(--sv-brand) !important;
+}
+
+.admin-page .hover\:bg-blue-700:hover {
+    background-color: var(--sv-brand) !important;
+    filter: brightness(0.9);
+}
+
+.admin-page .hover\:bg-slate-50:hover,
+.admin-page .hover\:bg-slate-200:hover {
+    background-color: var(--sv-soft) !important;
+}
+
+.admin-page .border-red-200 {
+    border-color: var(--sv-sec-soft) !important;
+}
+
+.admin-page .text-red-600 {
+    color: var(--sv-sec) !important;
+}
+
+.admin-page .focus\:ring-blue-500:focus {
+    --tw-ring-color: var(--sv-brand) !important;
+}
+
 /* StackVista rich text editor lists */
 .tiptap ul {
     list-style-type: disc;

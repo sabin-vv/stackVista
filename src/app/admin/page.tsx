@@ -97,7 +97,7 @@ export default function AdminDashboard() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-100">
+        <main className="admin-page min-h-screen bg-slate-100">
       <header className="bg-white border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
           <div>
