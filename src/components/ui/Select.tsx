@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import Button from './Button'
 
 type SelectOption = {
@@ -36,6 +37,8 @@ export default function Select({
     const [activeIndex, setActiveIndex] = useState(0)
 
     const selectedOption = options.find((option) => option.value === value)
+    const longestOptionLength = Math.max(placeholder.length, ...options.map((option) => option.label.length))
+    const selectWidth = `${Math.min(Math.max(longestOptionLength + 8, 14), 34)}ch`
 
     useEffect(() => {
         function handleOutsideClick(event: MouseEvent) {
@@ -89,7 +92,11 @@ export default function Select({
     }
 
     return (
-        <div ref={containerRef} className="relative w-full min-w-0 md:w-64">
+        <div
+            ref={containerRef}
+            style={{ '--select-width': selectWidth } as CSSProperties}
+            className="relative w-full min-w-0 md:w-(--select-width) md:max-w-full"
+        >
             {label && (
                 <label id={`${selectId}-label`} className="mb-2 block text-sm font-medium text-(--sv-ink)">
                     {label}
@@ -117,9 +124,9 @@ export default function Select({
                     )
                 }}
                 onKeyDown={handleKeyDown}
-                className={`w-full justify-between rounded-xl px-4 py-3 text-left font-normal ${
+                className={`w-full! justify-between! rounded-xl px-4 py-3 text-left font-normal ${
                     error
-                        ? 'border-red-500'
+                        ? 'border-(--sv-sec)'
                         : 'border-(--sv-line) hover:border-(--sv-brand) focus:border-(--sv-brand) focus:ring-4 focus:ring-(--sv-brand)/10'
                 } ${disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}
             >
@@ -140,7 +147,7 @@ export default function Select({
             </Button>
 
             {open && !disabled && (
-                <div className="absolute inset-x-0 top-full z-100 mt-2 overflow-hidden rounded-2xl border border-(--sv-line) bg-(--sv-surface) p-1.5 shadow-2xl shadow-black/15">
+                <div className="absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-(--sv-line) bg-(--sv-surface) p-1.5 shadow-2xl shadow-black/10">
                     <div
                         id={`${selectId}-options`}
                         role="listbox"
@@ -161,7 +168,7 @@ export default function Select({
                                     aria-selected={selected}
                                     onMouseEnter={() => setActiveIndex(index)}
                                     onClick={() => chooseOption(option)}
-                                    className={`w-full justify-between gap-3 rounded-xl px-3 py-3 text-left font-normal ${
+                                    className={`w-full! justify-between! gap-3 rounded-xl px-3 py-3 text-left text-sm font-normal ${
                                         selected
                                             ? 'bg-(--sv-soft) font-semibold text-(--sv-brand)'
                                             : active
@@ -191,7 +198,7 @@ export default function Select({
             )}
 
             {error && (
-                <p id={`${selectId}-error`} className="mt-2 text-xs text-red-500" role="alert">
+                <p id={`${selectId}-error`} className="mt-2 text-xs text-(--sv-sec)" role="alert">
                     {error}
                 </p>
             )}

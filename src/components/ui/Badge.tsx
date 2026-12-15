@@ -5,7 +5,7 @@ type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
 }
 
 const variants = {
-    default: 'bg-[var(--sv-soft)] text-[var(--sv-muted)]',
+    default: 'bg-(--sv-soft) text-(--sv-muted)',
     feature: 'bg-[#e3f5ec] text-[#1f8a5b]',
     security: 'bg-[#fbe7e7] text-[#c43d3d]',
     breaking: 'bg-[#fff0d9] text-[#b36200]',
