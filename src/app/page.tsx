@@ -16,7 +16,7 @@ async function HomeContent() {
 
             <section className="py-10 md:py-14">
                 <div className="grid w-full gap-8 px-5 md:px-8 lg:grid-cols-[minmax(0,1fr)_320px] xl:px-12">
-                    <LatestUpdates articles={articles.slice(4)} />
+                    <LatestUpdates articles={articles.length > 4 ? articles.slice(4) : articles} />
 
                     <div className="lg:pt-2">
                         <RecentArticles articles={articles} />

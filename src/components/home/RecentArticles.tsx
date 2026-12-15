@@ -1,3 +1,4 @@
+import { formatDate } from '@/lib/utils/formatDate'
 import Link from 'next/link'
 
 type Article = {
@@ -10,17 +11,6 @@ type Article = {
 
 type RecentArticlesProps = {
     articles: Article[]
-}
-
-function formatDate(date: string | null) {
-    if (!date) return 'Recently published'
-
-    return new Intl.DateTimeFormat('en-GB', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-        timeZone: 'UTC',
-    }).format(new Date(date))
 }
 
 export default function RecentArticles({ articles }: RecentArticlesProps) {

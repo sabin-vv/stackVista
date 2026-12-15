@@ -5,7 +5,7 @@ export async function getPublishedArticles(limit = 10) {
 
     const { data, error } = await supabase
         .from('articles')
-        .select('id, title, slug, excerpt, content, category, tool_name, version, published_at')
+        .select('id, title, slug, excerpt, content, category, tool_name, version, published_at, updated_at')
         .eq('status', 'published')
         .order('published_at', { ascending: false })
         .limit(limit)
