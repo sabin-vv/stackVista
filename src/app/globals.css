@@ -1,25 +1,71 @@
 @import 'tailwindcss';
 
 :root {
-    --background: #ffffff;
-    --foreground: #171717;
+    --background: #f5f7fa;
+    --foreground: #151a24;
     --sv-bg: #f5f7fa;
     --sv-surface: #ffffff;
     --sv-ink: #151a24;
     --sv-muted: #5b6474;
     --sv-line: #e1e5ec;
     --sv-brand: #1f4fe0;
+    --sv-brand-ink: #ffffff;
+    --sv-brand-soft: #e8eeff;
     --sv-soft: #e8eeff;
+    --sv-sig: #ffd24a;
+    --sv-sig-ink: #3a2b00;
+    --sv-feat: #1f8a5b;
+    --sv-feat-soft: #e3f5ec;
+    --sv-sec: #c43d3d;
+    --sv-sec-soft: #fbe7e7;
+    --sv-brk: #b36200;
+    --sv-brk-soft: #fff0d9;
 }
 
 :root[data-theme='dark'] {
+    --background: #0f131b;
+    --foreground: #edf0f6;
     --sv-bg: #0f131b;
     --sv-surface: #171c27;
     --sv-ink: #edf0f6;
     --sv-muted: #9aa4b5;
     --sv-line: #262d3b;
     --sv-brand: #7c9bff;
+    --sv-brand-ink: #0b1230;
+    --sv-brand-soft: #1d2848;
     --sv-soft: #1d2848;
+    --sv-sig: #ffd24a;
+    --sv-sig-ink: #3a2b00;
+    --sv-feat: #5fd1a0;
+    --sv-feat-soft: #15302a;
+    --sv-sec: #ff8a8a;
+    --sv-sec-soft: #3a1e22;
+    --sv-brk: #ffb454;
+    --sv-brk-soft: #3a2b14;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+        --background: #0f131b;
+        --foreground: #edf0f6;
+        --sv-bg: #0f131b;
+        --sv-surface: #171c27;
+        --sv-ink: #edf0f6;
+        --sv-muted: #9aa4b5;
+        --sv-line: #262d3b;
+        --sv-brand: #7c9bff;
+        --sv-brand-ink: #0b1230;
+        --sv-brand-soft: #1d2848;
+        --sv-soft: #1d2848;
+        --sv-sig: #ffd24a;
+        --sv-sig-ink: #3a2b00;
+        --sv-feat: #5fd1a0;
+        --sv-feat-soft: #15302a;
+        --sv-sec: #ff8a8a;
+        --sv-sec-soft: #3a1e22;
+        --sv-brk: #ffb454;
+        --sv-brk-soft: #3a2b14;
+    }
 }
 
 @theme inline {
@@ -29,16 +75,9 @@
     --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --background: #0a0a0a;
-        --foreground: #ededed;
-    }
-}
-
 body {
-    background: var(--background);
-    color: var(--foreground);
+    background: var(--sv-bg);
+    color: var(--sv-ink);
     font-family: Arial, Helvetica, sans-serif;
 }
 
