@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import Button from "@/components/ui/Button";
 
 type Stats = {
   total: number;
@@ -109,12 +110,14 @@ export default function AdminDashboard() {
             </p>
           </div>
 
-          <button
+          <Button
+            variant="secondary"
+            size="sm"
             onClick={handleLogout}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50"
+            className="rounded-lg px-4 py-2 text-slate-700"
           >
             Sign out
-          </button>
+          </Button>
         </div>
       </header>
 

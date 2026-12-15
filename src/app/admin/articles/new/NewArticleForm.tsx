@@ -9,6 +9,7 @@ import LinkExtension from '@tiptap/extension-link'
 import { createClient } from '@/lib/supabase/client'
 import { ARTICLE_CATEGORIES } from '@/config/categories'
 import Select from '@/components/ui/Select'
+import Button from '@/components/ui/Button'
 
 function makeSlug(value: string) {
     return value
@@ -180,10 +181,6 @@ export default function NewArticleForm() {
         <main className="admin-page min-h-screen bg-slate-100">
             <header className="bg-white border-b border-slate-200">
                 <div className="max-w-5xl mx-auto px-6 py-5">
-                    <Link href="/admin/articles" className="text-sm text-blue-600 font-medium">
-                        ← Back to articles
-                    </Link>
-
                     <h1 className="text-2xl font-bold text-slate-900 mt-2">Create new article</h1>
 
                     <p className="text-sm text-slate-500">
@@ -200,6 +197,8 @@ export default function NewArticleForm() {
                         <label className="block text-sm font-semibold mb-2 text-slate-900">Article title *</label>
 
                         <input
+                            name="new-article-title"
+                            autoComplete="off"
                             value={title}
                             onChange={(e) => {
                                 setTitle(e.target.value)
@@ -219,6 +218,8 @@ export default function NewArticleForm() {
                         <label className="block text-sm font-semibold mb-2 text-slate-900">URL slug *</label>
 
                         <input
+                            name="new-article-slug"
+                            autoComplete="off"
                             value={slug}
                             onChange={(e) => {
                                 setSlugEdited(true)
@@ -235,6 +236,8 @@ export default function NewArticleForm() {
                         <label className="block text-sm font-semibold mb-2 text-slate-900">Short description *</label>
 
                         <textarea
+                            name="new-article-excerpt"
+                            autoComplete="off"
                             value={excerpt}
                             onChange={(e) => setExcerpt(e.target.value)}
                             rows={3}
@@ -265,6 +268,8 @@ export default function NewArticleForm() {
                             </label>
 
                             <input
+                                name="new-article-tool"
+                                autoComplete="off"
                                 value={toolName}
                                 onChange={(e) => setToolName(e.target.value)}
                                 placeholder="e.g. PostgreSQL"
@@ -276,6 +281,8 @@ export default function NewArticleForm() {
                             <label className="block text-sm font-semibold mb-2 text-slate-900">Version</label>
 
                             <input
+                                name="new-article-version"
+                                autoComplete="off"
                                 value={version}
                                 onChange={(e) => setVersion(e.target.value)}
                                 placeholder="e.g. 18.0"
@@ -293,7 +300,9 @@ export default function NewArticleForm() {
                             {/* Toolbar */}
 
                             <div className="flex flex-wrap gap-2 p-3 bg-slate-100 border-b border-slate-200">
-                                <button
+                                <Button
+                                    variant="secondary"
+                                    size="sm"
                                     type="button"
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={() => editor?.chain().focus().toggleBold().run()}
@@ -304,9 +313,11 @@ export default function NewArticleForm() {
                                     }`}
                                 >
                                     B
-                                </button>
+                                </Button>
 
-                                <button
+                                <Button
+                                    variant="secondary"
+                                    size="sm"
                                     type="button"
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={() => editor?.chain().focus().toggleItalic().run()}
@@ -317,9 +328,11 @@ export default function NewArticleForm() {
                                     }`}
                                 >
                                     I
-                                </button>
+                                </Button>
 
-                                <button
+                                <Button
+                                    variant="secondary"
+                                    size="sm"
                                     type="button"
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()}
@@ -330,9 +343,11 @@ export default function NewArticleForm() {
                                     }`}
                                 >
                                     Heading
-                                </button>
+                                </Button>
 
-                                <button
+                                <Button
+                                    variant="secondary"
+                                    size="sm"
                                     type="button"
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={() => editor?.chain().focus().toggleBulletList().run()}
@@ -343,9 +358,11 @@ export default function NewArticleForm() {
                                     }`}
                                 >
                                     • List
-                                </button>
+                                </Button>
 
-                                <button
+                                <Button
+                                    variant="secondary"
+                                    size="sm"
                                     type="button"
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={addLink}
@@ -356,16 +373,18 @@ export default function NewArticleForm() {
                                     }`}
                                 >
                                     Link
-                                </button>
+                                </Button>
 
-                                <button
+                                <Button
+                                    variant="secondary"
+                                    size="sm"
                                     type="button"
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={() => editor?.chain().focus().unsetLink().run()}
                                     className="px-3 py-2 rounded border border-slate-300 bg-white text-slate-800 text-sm hover:bg-slate-200"
                                 >
                                     Remove link
-                                </button>
+                                </Button>
                             </div>
 
                             {/* Editor writing area */}
@@ -388,24 +407,37 @@ export default function NewArticleForm() {
 
                     {/* Save and publish */}
 
-                    <div className="flex flex-wrap justify-end gap-3 border-t pt-5">
-                        <button
-                            type="button"
-                            disabled={saving}
-                            onClick={() => handleSave('draft')}
-                            className="rounded-lg border border-slate-300 px-5 py-3 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
-                        >
-                            {saving ? 'Saving...' : 'Save as draft'}
-                        </button>
+                    <div className="flex justify-between items-center border-t pt-5">
+                        <Link href="/admin/articles" className="text-sm text-blue-600 font-medium">
+                            <Button variant="secondary" size="lg" className="rounded-lg">
+                                Back
+                            </Button>
+                        </Link>
+                        <div className="flex flex-wrap justify-end gap-3 ">
+                            <Button
+                                variant="secondary"
+                                size="lg"
+                                type="button"
+                                disabled={saving}
+                                onClick={() => handleSave('draft')}
+                                className="rounded-lg border border-slate-300 px-5 py-3 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                            >
+                                {saving ? 'Saving...' : 'Save as draft'}
+                            </Button>
 
-                        <button
-                            type="button"
-                            disabled={saving}
-                            onClick={() => handleSave('published')}
-                            className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
-                        >
-                            {saving ? 'Saving...' : 'Publish article'}
-                        </button>
+                            <Button
+                                variant="primary"
+                                size="lg"
+                                loading={saving}
+                                loadingLabel="Publishing..."
+                                type="button"
+                                disabled={saving}
+                                onClick={() => handleSave('published')}
+                                className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+                            >
+                                {saving ? 'Saving...' : 'Publish article'}
+                            </Button>
+                        </div>
                     </div>
                 </div>
             </div>

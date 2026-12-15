@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
+import Button from '@/components/ui/Button'
 
 export default function AdminLoginPage() {
     const router = useRouter()
@@ -92,13 +93,17 @@ export default function AdminLoginPage() {
                         </p>
                     )}
 
-                    <button
+                    <Button
                         type="submit"
+                        variant="primary"
+                        size="lg"
+                        loading={loading}
+                        loadingLabel="Signing in..."
                         disabled={loading}
-                        className="w-full rounded-lg bg-blue-600 text-white font-semibold py-3 hover:bg-blue-700 disabled:opacity-50"
+                        className="w-full rounded-lg py-3"
                     >
-                        {loading ? 'Signing in...' : 'Sign in'}
-                    </button>
+                        Sign in
+                    </Button>
                 </form>
 
                 <p className="text-xs text-slate-400 mt-8 text-center">StackVista administrator access</p>

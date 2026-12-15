@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
+import Modal from '@/components/ui/Modal'
+import Button from '@/components/ui/Button'
 
 type Article = {
     id: string
@@ -23,6 +25,7 @@ export default function ArticlesPage() {
     const [retry, setRetry] = useState(0)
     const [currentPage, setCurrentPage] = useState(1)
     const [deletingId, setDeletingId] = useState<string | null>(null)
+    const [articleToDelete, setArticleToDelete] = useState<Article | null>(null)
 
     const pageSize = 10
 
@@ -90,23 +93,31 @@ export default function ArticlesPage() {
         setRetry((previous) => previous + 1)
     }
 
-    async function handleDelete(article: Article) {
-        const confirmed = window.confirm(`Delete “${article.title}”? This action cannot be undone.`)
+    async function handleDelete() {
+        if (!articleToDelete) return
 
-        if (!confirmed) return
-
-        setDeletingId(article.id)
+        setDeletingId(articleToDelete.id)
         setError('')
 
         try {
             const supabase = createClient()
-            const { error: deleteError } = await supabase.from('articles').delete().eq('id', article.id)
+            const { error: deleteError } = await supabase.from('articles').delete().eq('id', articleToDelete.id)
 
             if (deleteError) throw deleteError
 
-            setArticles((previous) => previous.filter((item) => item.id !== article.id))
+            setArticles((previous) => previous.filter((item) => item.id !== articleToDelete.id))
+            setArticleToDelete(null)
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Could not delete the article.')
+            console.error('Could not delete article:', err)
+
+            const message =
+                err && typeof err === 'object' && 'message' in err && typeof err.message === 'string'
+                    ? err.message
+                    : err instanceof Error
+                      ? err.message
+                      : 'Could not delete the article.'
+
+            setError(message)
         } finally {
             setDeletingId(null)
         }
@@ -156,9 +167,9 @@ export default function ArticlesPage() {
                         <p role="alert" className="text-red-600">
                             {error}
                         </p>
-                        <button onClick={handleRetry} className="mt-4 text-sm font-semibold text-blue-600">
+                        <Button variant="ghost" size="sm" onClick={handleRetry} className="mt-4 text-blue-600">
                             Try again
-                        </button>
+                        </Button>
                     </div>
                 ) : articles.length === 0 ? (
                     <div className="bg-white border border-slate-200 rounded-xl p-10 text-center">
@@ -215,19 +226,21 @@ export default function ArticlesPage() {
                                                 <div className="flex items-center gap-3">
                                                     <Link
                                                         href={`/admin/articles/${article.id}/edit`}
-                                                        className="text-sm font-semibold text-blue-600 hover:text-blue-800"
+                                                        className="rounded-md px-2 py-1 text-sm font-semibold text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-800"
                                                     >
                                                         Edit
                                                     </Link>
 
-                                                    <button
+                                                    <Button
                                                         type="button"
-                                                        onClick={() => void handleDelete(article)}
+                                                        variant="ghost"
+                                                        size="sm"
+                                                        onClick={() => setArticleToDelete(article)}
                                                         disabled={deletingId === article.id}
-                                                        className="text-sm font-semibold text-red-600 hover:text-red-800 disabled:cursor-not-allowed disabled:opacity-50"
+                                                        className="rounded-md px-2 py-1 text-red-600 hover:bg-red-50 hover:text-red-800"
                                                     >
                                                         {deletingId === article.id ? 'Deleting...' : 'Delete'}
-                                                    </button>
+                                                    </Button>
                                                 </div>
                                             </td>
                                         </tr>
@@ -245,41 +258,43 @@ export default function ArticlesPage() {
 
                                 {totalPages > 1 && (
                                     <nav aria-label="Article pages" className="flex items-center gap-2">
-                                        <button
+                                        <Button
                                             type="button"
+                                            variant="secondary"
+                                            size="sm"
                                             onClick={() => setCurrentPage((previous) => Math.max(previous - 1, 1))}
                                             disabled={page === 1}
-                                            className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                                            className="rounded-lg px-3 py-2 text-slate-700"
                                         >
                                             Previous
-                                        </button>
+                                        </Button>
 
                                         {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => (
-                                            <button
+                                            <Button
                                                 key={pageNumber}
                                                 type="button"
+                                                variant={page === pageNumber ? 'primary' : 'secondary'}
+                                                size="sm"
                                                 onClick={() => setCurrentPage(pageNumber)}
                                                 aria-current={page === pageNumber ? 'page' : undefined}
-                                                className={`h-9 min-w-9 rounded-lg px-2 text-sm font-medium ${
-                                                    page === pageNumber
-                                                        ? 'bg-blue-600 text-white'
-                                                        : 'border border-slate-300 text-slate-700 hover:bg-slate-50'
-                                                }`}
+                                                className="h-9 min-w-9 rounded-lg px-2"
                                             >
                                                 {pageNumber}
-                                            </button>
+                                            </Button>
                                         ))}
 
-                                        <button
+                                        <Button
                                             type="button"
+                                            variant="secondary"
+                                            size="sm"
                                             onClick={() =>
                                                 setCurrentPage((previous) => Math.min(previous + 1, totalPages))
                                             }
                                             disabled={page === totalPages}
-                                            className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                                            className="rounded-lg px-3 py-2 text-slate-700"
                                         >
                                             Next
-                                        </button>
+                                        </Button>
                                     </nav>
                                 )}
                             </div>
@@ -287,6 +302,20 @@ export default function ArticlesPage() {
                     </div>
                 )}
             </div>
+
+            <Modal
+                open={articleToDelete !== null}
+                title="Delete article?"
+                description={
+                    articleToDelete
+                        ? `“${articleToDelete.title}” will be permanently deleted. This action cannot be undone.`
+                        : undefined
+                }
+                confirmLabel="Delete article"
+                loading={deletingId !== null}
+                onConfirm={() => void handleDelete()}
+                onCancel={() => setArticleToDelete(null)}
+            />
         </main>
     )
 }

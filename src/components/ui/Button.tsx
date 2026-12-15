@@ -1,14 +1,17 @@
-import type { ButtonHTMLAttributes } from 'react'
+import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
     variant?: 'primary' | 'secondary' | 'ghost'
     size?: 'sm' | 'md' | 'lg'
+    loading?: boolean
+    loadingLabel?: ReactNode
 }
 
 const variants = {
-    primary: 'bg-[#1f4fe0] text-white hover:bg-[#193fc0]',
-    secondary: 'border border-[var(--sv-line)] bg-[var(--sv-surface)] text-[var(--sv-ink)] hover:border-[#1f4fe0]',
-    ghost: 'bg-transparent text-[var(--sv-muted)] hover:bg-[var(--sv-soft)] hover:text-[var(--sv-ink)]',
+    primary: 'bg-(--sv-brand) text-(--sv-brand-ink) hover:brightness-90',
+    secondary:
+        'border border-(--sv-line) bg-(--sv-surface) text-(--sv-ink) hover:border-(--sv-brand) hover:bg-(--sv-soft)',
+    ghost: 'bg-transparent text-(--sv-muted) hover:bg-(--sv-soft) hover:text-(--sv-ink)',
 }
 
 const sizes = {
@@ -23,15 +26,20 @@ export default function Button({
     size = 'md',
     className = '',
     type = 'button',
+    loading = false,
+    loadingLabel = 'Loading...',
+    disabled = false,
     ...props
 }: ButtonProps) {
     return (
         <button
-            type={type}
-            className={`inline-flex items-center justify-center rounded-full font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`}
             {...props}
+            type={type}
+            disabled={disabled || loading}
+            aria-busy={loading || undefined}
+            className={`inline-flex items-center justify-center rounded-full font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--sv-brand) focus-visible:ring-offset-2 focus-visible:ring-offset-(--sv-bg) disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${sizes[size]} ${className}`}
         >
-            {children}
+            {loading ? loadingLabel : children}
         </button>
     )
 }

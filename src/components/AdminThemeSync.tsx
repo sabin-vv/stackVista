@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useSyncExternalStore } from 'react'
+import Button from '@/components/ui/Button'
 
 type Theme = 'light' | 'dark'
 
@@ -41,13 +42,15 @@ export default function AdminThemeSync() {
     }
 
     return (
-        <button
+        <Button
             type="button"
+            variant="secondary"
+            size="sm"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-            className="fixed right-6 top-5 z-60 grid h-10 w-10 place-items-center rounded-full border border-(--sv-line) bg-(--sv-surface) text-(--sv-ink) shadow-sm hover:border-(--sv-brand)"
+            className="fixed right-6 top-5 z-60 h-10 w-10 rounded-full p-0 shadow-sm"
         >
             {theme === 'light' ? '☾' : '☀'}
-        </button>
+        </Button>
     )
 }

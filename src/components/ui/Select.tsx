@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
+import Button from './Button'
 
 type SelectOption = {
     label: string
@@ -95,9 +96,11 @@ export default function Select({
                 </label>
             )}
 
-            <button
+            <Button
                 id={selectId}
                 type="button"
+                variant="secondary"
+                size="md"
                 disabled={disabled}
                 aria-haspopup="listbox"
                 aria-expanded={open}
@@ -114,7 +117,7 @@ export default function Select({
                     )
                 }}
                 onKeyDown={handleKeyDown}
-                className={`flex w-full items-center justify-between rounded-xl border bg-(--sv-surface) px-4 py-3 text-left text-sm outline-none transition-all ${
+                className={`w-full justify-between rounded-xl px-4 py-3 text-left font-normal ${
                     error
                         ? 'border-red-500'
                         : 'border-(--sv-line) hover:border-(--sv-brand) focus:border-(--sv-brand) focus:ring-4 focus:ring-(--sv-brand)/10'
@@ -134,7 +137,7 @@ export default function Select({
                 >
                     <path d="m7 10 5 5 5-5" />
                 </svg>
-            </button>
+            </Button>
 
             {open && !disabled && (
                 <div className="absolute inset-x-0 top-full z-100 mt-2 overflow-hidden rounded-2xl border border-(--sv-line) bg-(--sv-surface) p-1.5 shadow-2xl shadow-black/15">
@@ -149,14 +152,16 @@ export default function Select({
                             const active = index === activeIndex
 
                             return (
-                                <button
+                                <Button
                                     key={option.value}
                                     type="button"
+                                    variant="ghost"
+                                    size="sm"
                                     role="option"
                                     aria-selected={selected}
                                     onMouseEnter={() => setActiveIndex(index)}
                                     onClick={() => chooseOption(option)}
-                                    className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-3 text-left text-sm transition-colors ${
+                                    className={`w-full justify-between gap-3 rounded-xl px-3 py-3 text-left font-normal ${
                                         selected
                                             ? 'bg-(--sv-soft) font-semibold text-(--sv-brand)'
                                             : active
@@ -178,7 +183,7 @@ export default function Select({
                                             <path d="m5 12 4 4L19 6" />
                                         </svg>
                                     )}
-                                </button>
+                                </Button>
                             )
                         })}
                     </div>

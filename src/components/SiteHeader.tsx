@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useEffect, useSyncExternalStore } from 'react'
 
 import StackVistaLogo from '@/components/ui/StackVistaLogo'
+import Button from '@/components/ui/Button'
 import { ARTICLE_CATEGORIES } from '@/config/categories'
 
 type Theme = 'light' | 'dark'
@@ -76,14 +77,16 @@ export default function SiteHeader() {
                     </nav>
 
                     <div className="order-2 flex items-center gap-2 md:order-3">
-                        <button
+                        <Button
                             type="button"
+                            variant="secondary"
+                            size="sm"
                             onClick={toggleTheme}
                             aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-                            className="grid h-9 w-9 place-items-center rounded-full border border-(--sv-line) bg-(--sv-surface) text-(--sv-ink) hover:border-(--sv-brand)"
+                            className="h-9 w-9 rounded-full p-0"
                         >
                             {theme === 'light' ? '☾' : '☀'}
-                        </button>
+                        </Button>
                     </div>
                 </div>
             </div>

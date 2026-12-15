@@ -9,6 +9,7 @@ import LinkExtension from '@tiptap/extension-link'
 import { createClient } from '@/lib/supabase/client'
 import { ARTICLE_CATEGORIES } from '@/config/categories'
 import Select from '@/components/ui/Select'
+import Button from '@/components/ui/Button'
 
 type Article = {
     id: string
@@ -253,7 +254,7 @@ export default function EditArticleContent() {
     }
 
     if (loading) {
-            return <main className="admin-page min-h-screen bg-slate-100 p-10">Loading article...</main>
+        return <main className="admin-page min-h-screen bg-slate-100 p-10">Loading article...</main>
     }
 
     if (error && !article) {
@@ -286,7 +287,7 @@ export default function EditArticleContent() {
             <div className="max-w-5xl mx-auto px-6 py-8">
                 <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-6">
                     <div>
-                        <label className="block text-sm font-semibold mb-2">Article title *</label>
+                        <label className="block text-sm font-semibold mb-2 text-slate-900">Article title *</label>
                         <input
                             value={title}
                             onChange={(e) => {
@@ -295,28 +296,31 @@ export default function EditArticleContent() {
                                     setSlug(makeSlug(e.target.value))
                                 }
                             }}
+                            placeholder="Enter your article headline"
                             className="w-full border border-slate-300 rounded-lg px-4 py-3 text-slate-900"
                         />
                     </div>
 
                     <div>
-                        <label className="block text-sm font-semibold mb-2">URL slug *</label>
+                        <label className="block text-sm font-semibold mb-2 text-slate-900">URL slug *</label>
                         <input
                             value={slug}
                             onChange={(e) => {
                                 setSlugEdited(true)
                                 setSlug(makeSlug(e.target.value))
                             }}
+                            placeholder="article-url"
                             className="w-full border border-slate-300 rounded-lg px-4 py-3 text-slate-900"
                         />
                     </div>
 
                     <div>
-                        <label className="block text-sm font-semibold mb-2">Short description *</label>
+                        <label className="block text-sm font-semibold mb-2 text-slate-900">Short description *</label>
                         <textarea
                             value={excerpt}
                             onChange={(e) => setExcerpt(e.target.value)}
                             rows={3}
+                            placeholder="Summarize the update for the homepage..."
                             className="w-full border border-slate-300 rounded-lg px-4 py-3 text-slate-900"
                         />
                     </div>
@@ -336,102 +340,114 @@ export default function EditArticleContent() {
                         </div>
 
                         <div>
-                            <label className="block text-sm font-semibold mb-2">
-                                Version <span className="font-normal text-slate-400">(Optional)</span>
+                            <label className="block text-sm font-semibold mb-2 text-slate-900">
+                                Tool / Software <span className="font-normal text-slate-400">(Optional)</span>
                             </label>
                             <input
                                 value={toolName}
                                 onChange={(e) => setToolName(e.target.value)}
+                                placeholder="e.g. PostgreSQL"
                                 className="w-full border border-slate-300 rounded-lg px-3 py-3 text-slate-900"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-semibold mb-2">Version</label>
+                            <label className="block text-sm font-semibold mb-2 text-slate-900">Version</label>
                             <input
                                 value={version}
                                 onChange={(e) => setVersion(e.target.value)}
+                                placeholder="e.g. 18.0"
                                 className="w-full border border-slate-300 rounded-lg px-3 py-3 text-slate-900"
                             />
                         </div>
                     </div>
 
                     <div>
-                        <label className="block text-sm font-semibold mb-2">Article content *</label>
+                        <label className="block text-sm font-semibold mb-2 text-slate-900">Article content *</label>
 
                         <div className="border border-slate-300 rounded-lg overflow-hidden">
                             <div className="flex flex-wrap gap-2 p-3 bg-slate-100 border-b">
-                                <button
+                                <Button
+                                    variant="secondary"
+                                    size="sm"
                                     type="button"
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={() => editor?.chain().focus().toggleBold().run()}
                                     className="px-3 py-2 rounded border bg-white text-slate-800"
                                 >
                                     B
-                                </button>
+                                </Button>
 
-                                <button
+                                <Button
+                                    variant="secondary"
+                                    size="sm"
                                     type="button"
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={() => editor?.chain().focus().toggleItalic().run()}
                                     className="px-3 py-2 rounded border bg-white text-slate-800 italic"
                                 >
                                     I
-                                </button>
+                                </Button>
 
-                                <button
+                                <Button
+                                    variant="secondary"
+                                    size="sm"
                                     type="button"
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()}
                                     className="px-3 py-2 rounded border bg-white text-slate-800"
                                 >
                                     Heading
-                                </button>
+                                </Button>
 
-                                <button
+                                <Button
+                                    variant="secondary"
+                                    size="sm"
                                     type="button"
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={() => editor?.chain().focus().toggleBulletList().run()}
                                     className="px-3 py-2 rounded border bg-white text-slate-800"
                                 >
                                     • List
-                                </button>
+                                </Button>
 
-                                <button
+                                <Button
+                                    variant="secondary"
+                                    size="sm"
                                     type="button"
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={addLink}
                                     className="px-3 py-2 rounded border bg-white text-slate-800"
                                 >
                                     Link
-                                </button>
+                                </Button>
 
-                                <button
+                                <Button
+                                    variant="secondary"
+                                    size="sm"
                                     type="button"
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={() => editor?.chain().focus().unsetLink().run()}
                                     className="px-3 py-2 rounded border bg-white text-slate-800"
                                 >
                                     Remove link
-                                </button>
+                                </Button>
                             </div>
 
                             <EditorContent editor={editor} className="min-h-62.5 bg-white text-slate-900" />
                         </div>
                     </div>
 
-                    <div>
-                        <Select
-                            id="article-status"
-                            label="Publication status"
-                            value={status}
-                            onChange={(value) => setStatus(value as 'draft' | 'published')}
-                            options={[
-                                { label: 'Draft', value: 'draft' },
-                                { label: 'Published', value: 'published' },
-                            ]}
-                        />
-                    </div>
+                    <Select
+                        id="article-status"
+                        label="Publication status"
+                        value={status}
+                        onChange={(value) => setStatus(value as 'draft' | 'published')}
+                        options={[
+                            { label: 'Draft', value: 'draft' },
+                            { label: 'Published', value: 'published' },
+                        ]}
+                    />
 
                     {error && (
                         <p role="alert" className="text-sm text-red-600">
@@ -439,24 +455,37 @@ export default function EditArticleContent() {
                         </p>
                     )}
 
-                    <div className="flex justify-end gap-3 border-t pt-5">
-                        <button
-                            type="button"
-                            disabled={saving}
-                            onClick={() => router.push('/admin/articles')}
-                            className="rounded-lg border border-slate-300 px-5 py-3 font-semibold text-slate-700"
-                        >
-                            Cancel
-                        </button>
+                    <div className="flex justify-between items-center border-t  pt-5">
+                        <Link href="/admin/articles" className="text-sm text-blue-600 font-medium">
+                            <Button variant="secondary" size="lg" className="rounded-lg">
+                                Back
+                            </Button>
+                        </Link>
+                        <div className="flex justify-end gap-3 ">
+                            <Button
+                                variant="secondary"
+                                size="lg"
+                                type="button"
+                                disabled={saving}
+                                onClick={() => router.push('/admin/articles')}
+                                className="rounded-lg border border-slate-300 px-5 py-3 font-semibold text-slate-700"
+                            >
+                                Cancel
+                            </Button>
 
-                        <button
-                            type="button"
-                            disabled={saving}
-                            onClick={handleUpdate}
-                            className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
-                        >
-                            {saving ? 'Updating...' : 'Update article'}
-                        </button>
+                            <Button
+                                variant="primary"
+                                size="lg"
+                                loading={saving}
+                                loadingLabel="Updating..."
+                                type="button"
+                                disabled={saving}
+                                onClick={handleUpdate}
+                                className="rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+                            >
+                                {saving ? 'Updating...' : 'Update article'}
+                            </Button>
+                        </div>
                     </div>
                 </div>
             </div>
